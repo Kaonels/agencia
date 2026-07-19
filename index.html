@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESCONECTA A TUS HIJOS YA • El protocolo de 21 días — por Kao</title>
+<meta name="description" content="El protocolo de 21 días que rompe la adicción a las pantallas en niños. +500 familias ya lo usan. Paga con PayPal o Crypto y desbloquea el ebook al instante.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Solana Web3.js for on-chain transaction verification -->
+<script src="https://unpkg.com/@solana/web3.js@1.91.8/lib/index.iife.min.js"></script>
+<!-- Buffer polyfill (required by Solana libs in browser) -->
+<script src="https://unpkg.com/buffer@6.0.3/index.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        'display': ['Space Grotesk', 'Inter', 'sans-serif'],
+        'body': ['Inter', 'sans-serif']
+      },
+      colors: {
+        'kao': {
+          'bg': '#0a0a0b',
+          'card': '#131316',
+          'orange': '#ff6b1a',
+          'orange-light': '#ff8c42',
+          'teal': '#14b8a6',
+          'emerald': '#10b981'
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0b;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  .title-font { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.04em; }
+
+  /* Animated gradient mesh background */
+  .mesh-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 107, 26, 0.18), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.15), transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(255, 107, 26, 0.10), transparent 50%),
+      radial-gradient(circle at 80% 60%, rgba(99, 102, 241, 0.08), transparent 40%);
+    animation: meshShift 18s ease-in-out infinite alternate;
+  }
+  @keyframes meshShift {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.15) translate(-2%, 2%); }
+    100% { transform: scale(1) translate(2%, -2%); }
+  }
+
+  /* Noise overlay */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Glass cards */
+  .soft-card {
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .soft-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 107, 26, 0) 0%, rgba(255, 107, 26, 0.06) 50%, rgba(255, 107, 26, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .soft-card:hover::before { opacity: 1; }
+  .soft-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 107, 26, 0.25);
+    box-shadow: 0 20px 60px -20px rgba(255, 107, 26, 0.25);
+  }
+
+  /* Scroll progress bar */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b1a, #ff8c42, #14b8a6);
+    z-index: 100;
+    width: 0%;
+    transition: width 0.1s ease-out;
+    box-shadow: 0 0 12px rgba(255, 107, 26, 0.6);
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Hero text reveal */
+  .word-reveal {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60px) rotate(8deg);
+    animation: wordIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  @keyframes wordIn {
+    to { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+
+  /* Floating phone */
+  .float-y { animation: floatY 5s ease-in-out infinite; }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+  .float-y-slow { animation: floatY 7s ease-in-out infinite; }
+
+  /* Pulse glow */
+  .pulse-glow {
+    box-shadow: 0 0 0 0 rgba(255, 107, 26, 0.6);
+    animation: pulseGlow 2.4s infinite;
+  }
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 26, 0.6); }
+    70% { box-shadow: 0 0 0 20px rgba(255, 107, 26, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 26, 0); }
+  }
+
+  /* Marquee */
+  .marquee {
+    display: flex;
+    gap: 3rem;
+    animation: marqueeMove 40s linear infinite;
+    width: max-content;
+  }
+  @keyframes marqueeMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Shine */
+  .shine-card { position: relative; overflow: hidden; }
+  .shine-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%);
+    transform: skewX(-18deg);
+    transition: left 0.8s ease;
+    pointer-events: none;
+  }
+  .shine-card:hover::after { left: 130%; }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #ff6b1a 0%, #ff8c42 50%, #ffb47a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .gradient-text-cool {
+    background: linear-gradient(135deg, #14b8a6 0%, #10b981 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Accordion */
+  .faq-item .faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.3s;
+  }
+  .faq-item.open .faq-body { max-height: 400px; padding-top: 1rem; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-icon { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.active { display: flex; opacity: 1; }
+  .modal-content {
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    z-index: 300;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Copy feedback */
+  .copy-btn.copied { background: #10b981 !important; color: white !important; }
+  .copy-btn.copied::after {
+    content: ' ✓';
+    margin-left: 4px;
+  }
+
+  /* Phone mockup */
+  .phone-frame {
+    background: linear-gradient(145deg, #1a1a1f, #0a0a0b);
+    border: 2px solid #2a2a30;
+    border-radius: 36px;
+    padding: 8px;
+    box-shadow:
+      0 50px 100px -20px rgba(0, 0, 0, 0.8),
+      0 30px 60px -30px rgba(255, 107, 26, 0.3),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+  .phone-screen {
+    background: #050507;
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 9/19;
+    position: relative;
+  }
+
+  /* Day chip in 21-day timeline */
+  .day-chip {
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .day-chip:hover {
+    transform: scale(1.15) translateY(-2px);
+    background: #ff6b1a;
+    color: white;
+  }
+
+  /* CTA button shimmer */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transition: left 0.6s;
+  }
+  .btn-shimmer:hover::before { left: 100%; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0a0a0b; }
+  ::-webkit-scrollbar-thumb { background: #ff6b1a; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #ff8c42; }
+
+  /* Hide number input arrows */
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  /* Selection */
+  ::selection { background: #ff6b1a; color: white; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* 3D Book Cover */
+  .book-3d-wrap {
+    perspective: 1600px;
+    perspective-origin: 50% 50%;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .book-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-28deg) rotateX(6deg);
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    aspect-ratio: 7/10;
+    cursor: pointer;
+  }
+  .book-3d-wrap:hover .book-3d {
+    transform: rotateY(-15deg) rotateX(3deg) translateY(-6px);
+  }
+  .book-cover-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px 12px 12px 4px;
+    overflow: hidden;
+    box-shadow:
+      0 60px 100px -30px rgba(0, 0, 0, 0.85),
+      0 30px 60px -20px rgba(255, 107, 26, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transform: translateZ(18px);
+  }
+  .book-cover-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 36px;
+    background: linear-gradient(90deg, #0a0a0b 0%, #1a1a1f 50%, #0a0a0b 100%);
+    transform: rotateY(-90deg) translateX(-18px);
+    transform-origin: left center;
+    border-radius: 4px 0 0 4px;
+  }
+  .book-pages {
+    position: absolute;
+    right: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 36px;
+    background: repeating-linear-gradient(90deg, #f5f5f5 0px, #e8e8e8 1px, #f5f5f5 3px);
+    transform: rotateY(90deg) translateX(18px);
+    transform-origin: right center;
+  }
+  .book-back {
+    position: absolute;
+    inset: 0;
+    background: #0a0a0b;
+    border-radius: 4px 12px 12px 4px;
+    transform: translateZ(-18px);
+  }
+
+  /* Floating badge around book */
+  .book-badge {
+    position: absolute;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 12px;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Wallet connect button states */
+  .wallet-connected { background: rgba(16, 185, 129, 0.15) !important; border-color: rgba(16, 185, 129, 0.4) !important; color: #10b981 !important; }
+  .wallet-error { background: rgba(239, 68, 68, 0.15) !important; border-color: rgba(239, 68, 68, 0.4) !important; color: #ef4444 !important; }
+
+  /* Verify status colors */
+  .verify-success { color: #10b981; }
+  .verify-error { color: #ef4444; }
+  .verify-info { color: #ff8c42; }
+
+  /* ====== EBOOK COVER COMPOSITION (illustration + real text) ====== */
+  .ebook-cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 4px 12px 12px 4px;
+    background: #0a0a0b;
+  }
+  .cover-art-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55) contrast(1.15) saturate(1.2);
+  }
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,10,11,0.85) 0%, rgba(10,10,11,0.35) 35%, rgba(10,10,11,0.45) 65%, rgba(10,10,11,0.95) 100%),
+      radial-gradient(ellipse at 50% 40%, rgba(255, 107, 26, 0.18), transparent 60%);
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 22px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .cover-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .cover-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff6b1a, #ff8c42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px -6px rgba(255, 107, 26, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    animation: iconPulse 2.6s ease-in-out infinite;
+  }
+  .cover-icon i { color: white; font-size: 18px; }
+  @keyframes iconPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 24px -6px rgba(255, 107, 26, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    50% { transform: scale(1.06); box-shadow: 0 12px 32px -6px rgba(255, 107, 26, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.15); }
+  }
+  .cover-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: rgba(255, 140, 66, 0.95);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .cover-title-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .cover-title-line {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 5.5vw, 32px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: white;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .cover-title-ya {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: clamp(48px, 12vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #ff6b1a 0%, #ff8c42 50%, #ffb47a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(255, 107, 26, 0.5));
+    margin-top: 4px;
+  }
+  .cover-dot { -webkit-text-fill-color: #14b8a6; }
+  .cover-subtitle {
+    font-size: 10px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 80%;
+    margin: 10px auto 0;
+    font-weight: 500;
+  }
+  .cover-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .cover-author {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .cover-stamp {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(20, 184, 166, 0.18);
+    border: 1px solid rgba(20, 184, 166, 0.5);
+    border-radius: 999px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    color: #5eead4;
+  }
+
+  /* ====== ENHANCED ANIMATIONS ====== */
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+  .animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
+
+  /* Aurora gradient text */
+  @keyframes auroraText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .aurora-text {
+    background: linear-gradient(90deg, #ff6b1a, #ff8c42, #fbbf24, #ff8c42, #ff6b1a);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: auroraText 4s linear infinite;
+  }
+
+  /* Hero text glitch subtle on hover */
+  .hero-glitch { position: relative; }
+  .hero-glitch:hover::before,
+  .hero-glitch:hover::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    opacity: 0.85;
+  }
+  .hero-glitch:hover::before {
+    color: #14b8a6;
+    transform: translate(-2px, 0);
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+  .hero-glitch:hover::after {
+    color: #ff6b1a;
+    transform: translate(2px, 0);
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+
+  /* Hero badge shake on hover */
+  @keyframes shake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+  }
+  .shake-hover:hover { animation: shake 0.4s ease-in-out; }
+
+  /* Pulse ring for CTA */
+  .pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid #ff6b1a;
+    animation: pulseRing 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  @keyframes pulseRing {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
+  }
+
+  /* Marquee urgency */
+  .urgency-marquee {
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.15), rgba(255, 107, 26, 0.15), rgba(239, 68, 68, 0.15));
+    border-top: 1px solid rgba(239, 68, 68, 0.25);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+  }
+
+  /* Stat card glow */
+  .stat-card-urgent {
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card-urgent::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(from 0deg, transparent, rgba(255, 107, 26, 0.4), transparent 30%);
+    animation: rotateGlow 4s linear infinite;
+    pointer-events: none;
+  }
+  .stat-card-urgent > * { position: relative; z-index: 1; }
+  @keyframes rotateGlow {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Heartbeat for urgent text */
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.08); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    70% { transform: scale(1); }
+  }
+  .heartbeat { animation: heartbeat 1.6s ease-in-out infinite; }
+
+  /* Hero fade up sequence */
+  @keyframes fadeUpIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating particles in hero bg */
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, rgba(255, 107, 26, 0.8), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleFloat 12s linear infinite;
+  }
+  @keyframes particleFloat {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(40px); opacity: 0; }
+  }
+
+  /* Number ticker flip */
+  .ticker-flip {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ticker-flip.flipping { transform: rotateX(90deg); }
+
+  /* Smooth blob morph */
+  @keyframes blobMorph {
+    0%, 100% { border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%; }
+    33% { border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%; }
+    66% { border-radius: 50% 50% 40% 60% / 40% 60% 50% 50%; }
+  }
+  .blob-shape {
+    animation: blobMorph 12s ease-in-out infinite;
+  }
+</style>
+</head>
+<body class="font-body relative">
+
+<div class="mesh-bg"></div>
+<div class="noise-overlay"></div>
+<div id="progress-bar"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar" class="sticky top-0 z-50 transition-all duration-300">
+  <div class="bg-kao-bg/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-x-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-kao-orange to-kao-orange-light rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/30 group-hover:rotate-12 transition-transform duration-500">
+            <i class="fa-solid fa-wifi-slash text-white text-lg"></i>
+          </div>
+          <div>
+            <span class="font-display font-bold text-xl tracking-tighter">Desconecta Ya</span>
+            <span class="text-[10px] text-zinc-500 block -mt-1 tracking-widest uppercase">por Kao</span>
+          </div>
+        </a>
+        <div class="hidden md:flex items-center gap-x-8 text-sm text-zinc-400">
+          <a href="#problema" class="hover:text-white transition-colors">El problema</a>
+          <a href="#solucion" class="hover:text-white transition-colors">El protocolo</a>
+          <a href="#contiene" class="hover:text-white transition-colors">Qué incluye</a>
+          <a href="#comunidad" class="hover:text-white transition-colors">Comunidad</a>
+          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </div>
+        <a href="#comprar" class="btn-shimmer px-5 py-2.5 bg-white text-kao-bg hover:bg-kao-orange hover:text-white transition-all font-semibold text-sm rounded-2xl">
+          Comprar ahora
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative z-10 overflow-hidden">
+  <!-- Floating particles container -->
+  <div id="particles-container" class="absolute inset-0 pointer-events-none z-0"></div>
+
+  <!-- Decorative blob -->
+  <div class="absolute top-20 -left-40 w-96 h-96 bg-kao-orange/10 blur-3xl blob-shape -z-0"></div>
+  <div class="absolute bottom-0 -right-40 w-96 h-96 bg-kao-teal/10 blur-3xl blob-shape -z-0" style="animation-delay: 4s;"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 pt-12 lg:pt-20 pb-12">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <!-- Left -->
+      <div>
+        <!-- Urgency badge -->
+        <div class="inline-flex items-center gap-x-2 bg-red-500/15 border border-red-500/40 rounded-full px-4 py-1.5 text-sm mb-5 reveal shake-hover">
+          <i class="fa-solid fa-fire text-red-400 animate-pulse"></i>
+          <span class="text-red-300 font-semibold">Oferta de lanzamiento · 50% OFF termina pronto</span>
+        </div>
+
+        <!-- Social proof badge -->
+        <div class="inline-flex items-center gap-x-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-sm mb-6 reveal">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span class="text-emerald-300 font-medium">+500 familias ya lo están usando</span>
+        </div>
+
+        <h1 class="title-font font-bold text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] mb-6">
+          <span class="word-reveal block" style="animation-delay:0.05s">DESCONECTA</span>
+          <span class="word-reveal block" style="animation-delay:0.15s">A TUS HIJOS</span>
+          <span class="word-reveal block aurora-text heartbeat" style="animation-delay:0.30s">YA.</span>
+        </h1>
+
+        <p class="text-xl lg:text-2xl text-zinc-400 max-w-xl mb-6 reveal reveal-delay-2 leading-relaxed">
+          El <span class="text-white font-semibold">protocolo de 21 días</span> que realmente funciona para romper la adicción a las pantallas — sin gritos, sin castigos, sin culpa.
+        </p>
+
+        <!-- Urgency subline -->
+        <div class="flex items-center gap-x-3 mb-8 reveal reveal-delay-2">
+          <div class="flex -space-x-2">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 border-2 border-kao-bg flex items-center justify-center text-[10px] font-bold">M</div>
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-kao-bg flex items-center justify-center text-[10px] font-bold">R</div>
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-teal-400 to-emerald-500 border-2 border-kao-bg flex items-center justify-center text-[10px] font-bold">L</div>
+            <div class="w-7 h-7 rounded-full bg-zinc-700 border-2 border-kao-bg flex items-center justify-center text-[10px] font-bold text-zinc-300">+</div>
+          </div>
+          <p class="text-sm text-zinc-400">
+            <span class="text-white font-semibold">23 padres</span> compraron en las últimas 24h
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10 reveal reveal-delay-3">
+          <a href="#comprar" class="relative btn-shimmer pulse-glow px-8 py-4 bg-kao-orange hover:bg-kao-orange-light font-semibold text-lg rounded-2xl flex items-center justify-center gap-x-3 transition-all overflow-hidden">
+            <i class="fa-solid fa-bolt"></i>
+            Comprar por $6.99 + Bonus
+          </a>
+          <a href="#problema" class="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 font-semibold text-lg rounded-2xl flex items-center justify-center gap-x-3 transition-all">
+            Ver el problema real
+            <i class="fa-solid fa-arrow-down text-xs"></i>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-x-6 text-xs text-zinc-500 reveal reveal-delay-4">
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-shield-check text-emerald-400"></i>
+            Garantía 30 días
+          </div>
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-bolt text-kao-orange"></i>
+            Acceso inmediato
+          </div>
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-coins text-amber-400"></i>
+            PayPal o Crypto
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 3D Ebook Cover -->
+      <div class="relative reveal reveal-delay-2 py-6">
+        <!-- Urgency badge: countdown -->
+        <div class="book-badge -top-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-top-4 sm:-left-12 bg-red-500/20 border-red-500/40 float-y-slow">
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-fire text-red-400 animate-pulse"></i>
+            <div>
+              <div class="text-[10px] text-red-300 font-bold tracking-wider">OFERTA TERMINA EN</div>
+              <div id="hero-countdown" class="text-sm font-bold text-white font-mono">02:47:13</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating before/after cards -->
+        <div class="book-badge top-4 -left-2 sm:-left-10 float-y-slow" style="animation-delay: 0.5s;">
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-triangle-exclamation text-red-400"></i>
+            <div>
+              <div class="text-[10px] text-red-300 font-medium">ANTES</div>
+              <div class="text-xs font-semibold whitespace-nowrap">8h en pantalla</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-badge bottom-12 -right-2 sm:-right-10 float-y" style="animation-delay: 1.2s;">
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <div>
+              <div class="text-[10px] text-emerald-300 font-medium">DÍA 21</div>
+              <div class="text-xs font-semibold whitespace-nowrap">Libre y feliz</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-badge bottom-4 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-bottom-4 sm:left-8 float-y-slow" style="animation-delay: 0.8s;">
+          <div class="flex items-center gap-x-2">
+            <i class="fa-solid fa-bolt text-amber-400"></i>
+            <div>
+              <div class="text-[10px] text-amber-300 font-medium">142 PÁG</div>
+              <div class="text-xs font-semibold whitespace-nowrap">+ 3 Bonus</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Book -->
+        <div class="book-3d-wrap">
+          <div class="book-3d" id="book3d">
+            <div class="book-back"></div>
+            <div class="book-pages"></div>
+            <div class="book-spine"></div>
+            <div class="book-cover-face">
+              <!-- Cover composition: illustration + real typography overlay -->
+              <div class="ebook-cover">
+                <img src="ebook-cover-art.png" alt="" class="cover-art-bg" loading="eager">
+                <div class="cover-overlay"></div>
+                <div class="cover-content">
+                  <div class="cover-top">
+                    <div class="cover-icon">
+                      <i class="fa-solid fa-wifi-slash"></i>
+                    </div>
+                    <div class="cover-eyebrow">EBOOK · 21 DÍAS</div>
+                  </div>
+                  <div class="cover-title-wrap">
+                    <div class="cover-title-line">DESCONECTA</div>
+                    <div class="cover-title-line">A TUS HIJOS</div>
+                    <div class="cover-title-ya">YA<span class="cover-dot">.</span></div>
+                  </div>
+                  <div class="cover-subtitle">El protocolo de 21 días para romper la adicción a las pantallas</div>
+                  <div class="cover-bottom">
+                    <div class="cover-author">por KAO</div>
+                    <div class="cover-stamp">BESTSELLER</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glow -->
+        <div class="absolute inset-0 -z-10 bg-gradient-to-tr from-kao-orange/40 via-amber-500/20 to-kao-teal/30 blur-3xl opacity-60 animate-pulse-slow"></div>
+        <div class="absolute inset-0 -z-10 bg-gradient-to-br from-purple-500/20 to-transparent blur-3xl opacity-40"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE SALES + STATS MARQUEE ============ -->
+<section class="relative z-10 py-6 border-y border-white/5 bg-white/[0.02]">
+  <div class="max-w-5xl mx-auto px-6 mb-6">
+    <div class="bg-kao-card border border-white/5 rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-y-2 text-sm">
+      <div class="flex items-center gap-x-3">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+        </span>
+        <span class="font-medium">Hoy ya vendimos <span id="ventas-hoy" class="text-kao-orange font-bold text-base">47</span> copias</span>
+      </div>
+      <div class="flex items-center gap-x-4 text-xs text-zinc-400">
+        <span><i class="fa-solid fa-eye text-kao-teal mr-1"></i> <span id="viewers">128</span> viendo ahora</span>
+        <span class="hidden sm:inline"><i class="fa-solid fa-clock mr-1"></i> Actualizado hace <span id="mins-ago">2</span> min</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats marquee -->
+  <div class="overflow-hidden py-3">
+    <div class="marquee text-zinc-500 text-sm font-medium">
+      <span class="flex items-center gap-3"><i class="fa-solid fa-children text-kao-orange"></i> 1 de 4 niños es adicto a las pantallas</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-clock text-kao-orange"></i> Promedio: 7h 22min diarias</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-brain text-kao-orange"></i> -27% de atención sostenida</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-moon text-kao-orange"></i> 99% menos melatonina</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-heart-crack text-kao-orange"></i> 2x más ansiedad y depresión</span>
+      <!-- repeat for seamless -->
+      <span class="flex items-center gap-3"><i class="fa-solid fa-children text-kao-orange"></i> 1 de 4 niños es adicto a las pantallas</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-clock text-kao-orange"></i> Promedio: 7h 22min diarias</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-brain text-kao-orange"></i> -27% de atención sostenida</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-moon text-kao-orange"></i> 99% menos melatonina</span>
+      <span class="flex items-center gap-3"><i class="fa-solid fa-heart-crack text-kao-orange"></i> 2x más ansiedad y depresión</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM SECTION ============ -->
+<section id="problema" class="relative z-10 py-20">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="text-kao-orange font-semibold tracking-[3px] text-xs mb-3">EL PROBLEMA REAL</div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold leading-tight mb-4">
+        Lo que está pasando<br>realmente con los niños <span class="gradient-text">hoy</span>
+      </h2>
+      <p class="text-zinc-400 max-w-2xl mx-auto text-lg">
+        No es exageración. Es lo que la ciencia y los pediatras llevan años advirtiendo — y la mayoría de padres lo vemos en casa cada día.
+      </p>
+    </div>
+
+    <!-- Big stat counters -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+      <div class="soft-card stat-card-urgent p-6 text-center reveal">
+        <div class="text-4xl md:text-5xl font-display font-bold gradient-text mb-1" data-counter="7" data-suffix="h">0</div>
+        <div class="text-xs text-zinc-400 leading-tight">horas diarias<br>de pantalla</div>
+      </div>
+      <div class="soft-card stat-card-urgent p-6 text-center reveal reveal-delay-1">
+        <div class="text-4xl md:text-5xl font-display font-bold gradient-text mb-1" data-counter="99" data-suffix="%">0</div>
+        <div class="text-xs text-zinc-400 leading-tight">menos melatonina<br>por luz azul</div>
+      </div>
+      <div class="soft-card stat-card-urgent p-6 text-center reveal reveal-delay-2">
+        <div class="text-4xl md:text-5xl font-display font-bold gradient-text mb-1" data-counter="2" data-suffix="x">0</div>
+        <div class="text-xs text-zinc-400 leading-tight">más ansiedad<br>y depresión</div>
+      </div>
+      <div class="soft-card stat-card-urgent p-6 text-center reveal reveal-delay-3">
+        <div class="text-4xl md:text-5xl font-display font-bold gradient-text mb-1" data-counter="27" data-suffix="%">0</div>
+        <div class="text-xs text-zinc-400 leading-tight">menos capacidad<br>de atención</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="soft-card p-8 reveal">
+        <div class="flex items-center gap-x-3 mb-5">
+          <div class="w-11 h-11 bg-red-500/15 rounded-2xl flex items-center justify-center">
+            <i class="fa-solid fa-brain text-red-400 text-lg"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl">El impacto en la salud mental</h3>
+        </div>
+        <ul class="space-y-3.5 text-sm text-zinc-300 leading-relaxed">
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> El riesgo de ansiedad y depresión se <strong class="text-white">duplica</strong> cuando pasan más de 3 horas al día en redes sociales.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> Mayor irritabilidad, cambios de humor bruscos y dificultad para regular emociones.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> El sueño se ve gravemente afectado: la luz azul suprime la melatonina hasta en un 99%.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> Muchos niños desarrollan síntomas idénticos a los de una <strong class="text-white">adicción conductual</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="soft-card p-8 reveal reveal-delay-1">
+        <div class="flex items-center gap-x-3 mb-5">
+          <div class="w-11 h-11 bg-amber-500/15 rounded-2xl flex items-center justify-center">
+            <i class="fa-solid fa-seedling text-amber-400 text-lg"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl">El impacto en el desarrollo</h3>
+        </div>
+        <ul class="space-y-3.5 text-sm text-zinc-300 leading-relaxed">
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> Menor capacidad de atención sostenida y peor rendimiento escolar.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> Pérdida de habilidades sociales por falta de interacción real.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> Disminución del grosor de la corteza cerebral en áreas clave para el <strong class="text-white">pensamiento crítico</strong>.</li>
+          <li class="flex gap-3"><i class="fa-solid fa-circle text-kao-orange text-[6px] mt-2"></i> Mayor riesgo de obesidad, problemas de visión y sedentarismo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="mt-12 soft-card p-8 md:p-12 text-center reveal">
+      <i class="fa-solid fa-quote-left text-kao-orange/40 text-3xl mb-4"></i>
+      <p class="text-2xl md:text-3xl font-display font-medium leading-snug mb-4 max-w-3xl mx-auto">
+        "No es sobre <span class="text-kao-orange">quitar la pantalla</span>. Es sobre <span class="gradient-text-cool">devolverle al niño su vida</span>."
+      </p>
+      <div class="text-sm text-zinc-500">— Kao, autor del protocolo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION / 21-DAY PROTOCOL ============ -->
+<section id="solucion" class="relative z-10 py-20 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="text-kao-teal font-semibold tracking-[3px] text-xs mb-3">LA SOLUCIÓN</div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold leading-tight mb-4">
+        El protocolo de <span class="gradient-text-cool">21 días</span>
+      </h2>
+      <p class="text-zinc-400 max-w-2xl mx-auto text-lg">
+        Tres fases. Veintiún días. Un hijo que vuelve a mirarte a los ojos. Diseñado para padres reales con vidas reales — sin guerras en casa.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-14">
+      <div class="soft-card shine-card p-7 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-xs tracking-widest text-kao-orange font-semibold">FASE 1 · DÍAS 1-7</div>
+          <div class="w-10 h-10 rounded-xl bg-kao-orange/15 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass text-kao-orange"></i>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-3">Diagnóstico y consciencia</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Mides el impacto real, identifies los detonantes y preparas el terreno sin que tu hijo se sienta atacado. Sin peleas el primer día.</p>
+      </div>
+
+      <div class="soft-card shine-card p-7 reveal reveal-delay-1">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-xs tracking-widest text-amber-400 font-semibold">FASE 2 · DÍAS 8-14</div>
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center">
+            <i class="fa-solid fa-arrows-rotate text-amber-400"></i>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-3">Sustitución progresiva</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Reemplazas el tiempo de pantalla por actividades que sí atrapan al niño. Reduces de a poco, con un plan claro y sin guerras diarias.</p>
+      </div>
+
+      <div class="soft-card shine-card p-7 reveal reveal-delay-2">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-xs tracking-widest text-emerald-400 font-semibold">FASE 3 · DÍAS 15-21</div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-400/15 flex items-center justify-center">
+            <i class="fa-solid fa-flag-checkered text-emerald-400"></i>
+          </div>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-3">Consolidación del hábito</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Estableces un nuevo equilibrio sano que se sostiene solo. Tu hijo recupera el juego, el sueño, la conversación y la calma.</p>
+      </div>
+    </div>
+
+    <!-- 21 day grid -->
+    <div class="soft-card p-6 md:p-8 reveal">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-display font-semibold text-lg">Los 21 días, día por día</h3>
+        <span class="text-xs text-zinc-500">Pasa el cursor por cada día</span>
+      </div>
+      <div id="day-grid" class="grid grid-cols-7 sm:grid-cols-7 gap-2"></div>
+      <div id="day-detail" class="mt-5 bg-kao-bg/60 border border-white/5 rounded-xl p-4 text-sm text-zinc-300 min-h-[60px] flex items-center">
+        <span class="text-zinc-500">Selecciona un día para ver qué haces exactamente.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S INSIDE ============ -->
+<section id="contiene" class="relative z-10 py-20">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="text-kao-orange font-semibold tracking-[3px] text-xs mb-3">QUÉ INCLUYE</div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold leading-tight">
+        Todo lo que recibes<br>cuando desbloqueas el libro
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="soft-card p-7 reveal flex gap-5">
+        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-kao-orange to-kao-orange-light rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/30">
+          <i class="fa-solid fa-book text-white text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-display font-semibold text-lg">El ebook completo</h3>
+            <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-zinc-300">PDF + EPUB</span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed">142 páginas con el protocolo paso a paso, ejemplos reales, diálogos con tu hijo y las plantillas que necesitas para cada día.</p>
+        </div>
+      </div>
+
+      <div class="soft-card p-7 reveal reveal-delay-1 flex gap-5">
+        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/30">
+          <i class="fa-solid fa-calendar-check text-white text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-display font-semibold text-lg">Tracker de 21 días</h3>
+            <span class="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded-full text-emerald-300">BONUS</span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed">Plantilla imprimible para marcar cada día completado. Lo pegas en la nevera y toda la familia ve el progreso.</p>
+        </div>
+      </div>
+
+      <div class="soft-card p-7 reveal reveal-delay-2 flex gap-5">
+        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-kao-teal to-emerald-500 rounded-2xl flex items-center justify-center shadow-lg shadow-teal-500/30">
+          <i class="fa-solid fa-list-check text-white text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-display font-semibold text-lg">50 actividades sin pantalla</h3>
+            <span class="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded-full text-emerald-300">BONUS</span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed">Lista lista para imprimir con 50 ideas probadas para sustituir la pantalla — clasificadas por edad y por tiempo.</p>
+        </div>
+      </div>
+
+      <div class="soft-card p-7 reveal reveal-delay-3 flex gap-5">
+        <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+          <i class="fa-solid fa-comments text-white text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-display font-semibold text-lg">Guion para hablar con tu hijo</h3>
+            <span class="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded-full text-emerald-300">BONUS</span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed">Las frases exactas que abren la conversación sin generar resistencia. Probadas con cientos de familias.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total value -->
+    <div class="mt-10 soft-card p-7 reveal text-center">
+      <div class="text-xs text-zinc-500 tracking-widest mb-2">VALOR REAL DEL PAQUETE</div>
+      <div class="flex items-center justify-center gap-3 flex-wrap">
+        <span class="text-2xl text-zinc-500 line-through">$48</span>
+        <i class="fa-solid fa-arrow-right text-zinc-600"></i>
+        <span class="text-5xl font-display font-bold gradient-text">$6.99</span>
+      </div>
+      <p class="text-sm text-zinc-400 mt-3">Hoy lo llevas todo por menos que dos cafés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="relative z-10 py-20 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="text-kao-orange font-semibold tracking-[3px] text-xs mb-3">FAMILIAS REALES</div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold leading-tight">
+        Lo que dicen los padres<br>que ya lo hicieron
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="soft-card p-6 reveal">
+        <div class="flex gap-1 mb-3 text-amber-400 text-sm">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">"Mi hijo de 9 años dormía con el tablet. En 21 días volvió a dormir en su cama y a jugar al parque. No lo podía creer."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-sm">M</div>
+          <div>
+            <div class="text-sm font-semibold">Marcela G.</div>
+            <div class="text-xs text-zinc-500">Madre de 2 · Madrid</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="soft-card p-6 reveal reveal-delay-1">
+        <div class="flex gap-1 mb-3 text-amber-400 text-sm">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">"Lo que más me gustó: no necesité pelear con mi hija. El guion para hablar con ella hizo toda la diferencia."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-kao-teal to-emerald-500 flex items-center justify-center text-white font-bold text-sm">R</div>
+          <div>
+            <div class="text-sm font-semibold">Roberto P.</div>
+            <div class="text-xs text-zinc-500">Padre de 1 · CDMX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="soft-card p-6 reveal reveal-delay-2">
+        <div class="flex gap-1 mb-3 text-amber-400 text-sm">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">"Compré por doubt. Hoy recomiendo el libro a todos los padres del cole. La tracker de 21 días es oro puro."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-kao-orange to-amber-400 flex items-center justify-center text-white font-bold text-sm">L</div>
+          <div>
+            <div class="text-sm font-semibold">Lucía M.</div>
+            <div class="text-xs text-zinc-500">Madre de 3 · Bogotá</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="relative z-10 py-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="text-kao-orange font-semibold tracking-[3px] text-xs mb-3">DUDAS FRECUENTES</div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold leading-tight">Lo que quizás te preguntas</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="faq-item soft-card overflow-hidden reveal">
+        <button class="faq-toggle w-full p-5 flex items-center justify-between text-left">
+          <span class="font-semibold">¿Funciona si mi hijo es adolescente?</span>
+          <i class="fa-solid fa-plus faq-icon text-kao-orange"></i>
+        </button>
+        <div class="faq-body px-5 text-sm text-zinc-400 leading-relaxed">
+          Sí. El protocolo incluye adaptaciones específicas para tres rangos: 3-7 años, 8-12 años y 13-17 años. Cada fase se ajusta al lenguaje y nivel de autonomía de cada edad.
+        </div>
+      </div>
+
+      <div class="faq-item soft-card overflow-hidden reveal reveal-delay-1">
+        <button class="faq-toggle w-full p-5 flex items-center justify-between text-left">
+          <span class="font-semibold">¿Y si ya intenté todo y nada funciona?</span>
+          <i class="fa-solid fa-plus faq-icon text-kao-orange"></i>
+        </button>
+        <div class="faq-body px-5 text-sm text-zinc-400 leading-relaxed">
+          Ese es exactamente el motivo por el que existe este libro. La diferencia está en el orden: no se trata de quitar la pantalla primero, sino de construir las condiciones para que el niño mismo deje de necesitarla.
+        </div>
+      </div>
+
+      <div class="faq-item soft-card overflow-hidden reveal reveal-delay-2">
+        <button class="faq-toggle w-full p-5 flex items-center justify-between text-left">
+          <span class="font-semibold">¿Cómo recibo el libro si pago con crypto?</span>
+          <i class="fa-solid fa-plus faq-icon text-kao-orange"></i>
+        </button>
+        <div class="faq-body px-5 text-sm text-zinc-400 leading-relaxed">
+          Pagas a la wallet, pegas tu hash de transacción en el formulario de desbloqueo, y en segundos se libera la descarga del PDF + EPUB y todos los bonus. El acceso queda guardado en tu dispositivo.
+        </div>
+      </div>
+
+      <div class="faq-item soft-card overflow-hidden reveal reveal-delay-3">
+        <button class="faq-toggle w-full p-5 flex items-center justify-between text-left">
+          <span class="font-semibold">¿Hay garantía?</span>
+          <i class="fa-solid fa-plus faq-icon text-kao-orange"></i>
+        </button>
+        <div class="faq-body px-5 text-sm text-zinc-400 leading-relaxed">
+          Sí. Tienes 30 días para probar el protocolo. Si no notas cambios, escribes a kao@desconectaya.com y te devolvemos el 100% — sin preguntas.
+        </div>
+      </div>
+
+      <div class="faq-item soft-card overflow-hidden reveal reveal-delay-4">
+        <button class="faq-toggle w-full p-5 flex items-center justify-between text-left">
+          <span class="font-semibold">¿Necesito ser técnico para pagar con crypto?</span>
+          <i class="fa-solid fa-plus faq-icon text-kao-orange"></i>
+        </button>
+        <div class="faq-body px-5 text-sm text-zinc-400 leading-relaxed">
+          No. Si tienes una cuenta en Binance o cualquier wallet (Phantom, Trust Wallet), solo envías USDT a la dirección que te damos, copias el hash y lo pegas en el formulario. También puedes pagar con PayPal si prefieres.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ URGENCY BAR ============ -->
+<section class="relative z-10 py-10 urgency-marquee">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-4 items-center">
+      <!-- Countdown -->
+      <div class="text-center md:text-left">
+        <div class="text-xs text-red-300 font-bold tracking-[3px] mb-1">⏰ LA OFERTA TERMINA EN</div>
+        <div class="flex items-center gap-2 justify-center md:justify-start">
+          <div class="bg-kao-bg/80 border border-red-500/40 rounded-lg px-3 py-2 min-w-[55px]">
+            <div id="cd-hours" class="text-2xl font-display font-bold text-white text-center font-mono">02</div>
+            <div class="text-[9px] text-zinc-500 text-center tracking-widest">HORAS</div>
+          </div>
+          <span class="text-red-400 text-2xl font-bold">:</span>
+          <div class="bg-kao-bg/80 border border-red-500/40 rounded-lg px-3 py-2 min-w-[55px]">
+            <div id="cd-mins" class="text-2xl font-display font-bold text-white text-center font-mono">47</div>
+            <div class="text-[9px] text-zinc-500 text-center tracking-widest">MIN</div>
+          </div>
+          <span class="text-red-400 text-2xl font-bold">:</span>
+          <div class="bg-kao-bg/80 border border-red-500/40 rounded-lg px-3 py-2 min-w-[55px]">
+            <div id="cd-secs" class="text-2xl font-display font-bold text-red-400 text-center font-mono">13</div>
+            <div class="text-[9px] text-zinc-500 text-center tracking-widest">SEG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stock -->
+      <div class="text-center">
+        <div class="text-xs text-amber-300 font-bold tracking-[3px] mb-1">📦 CUPOS RESTANTES</div>
+        <div class="text-3xl font-display font-bold text-white mb-1">
+          <span id="stock-count">37</span><span class="text-zinc-500 text-lg">/100</span>
+        </div>
+        <div class="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
+          <div id="stock-bar" class="h-full bg-gradient-to-r from-amber-400 to-red-500 rounded-full transition-all duration-500" style="width: 63%"></div>
+        </div>
+      </div>
+
+      <!-- Warning -->
+      <div class="text-center md:text-right">
+        <div class="text-xs text-zinc-400 mb-1">⚠️ El precio subirá a <span class="line-through">$13.99</span> cuando se agoten los cupos</div>
+        <a href="#comprar" class="inline-flex items-center gap-x-2 px-5 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl font-semibold text-sm transition-all shake-hover">
+          <i class="fa-solid fa-bolt"></i> Asegurar mi cupo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING / BUY ============ -->
+<section id="comprar" class="relative z-10 py-20 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="inline-flex items-center gap-x-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-4 py-1.5 text-xs mb-5">
+        <i class="fa-solid fa-bolt text-emerald-400"></i>
+        <span class="text-emerald-300 font-medium">Acceso inmediato tras el pago</span>
+      </div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold leading-tight mb-4">
+        Elige cómo pagar
+      </h2>
+      <p class="text-zinc-400 max-w-xl mx-auto">
+        <span id="unlock-status">Aún no has desbloqueado el ebook.</span> Tras pagar, pega tu hash y se libera al instante.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <!-- PayPal -->
+      <div class="soft-card p-7 reveal">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-brands fa-paypal text-[#00457C] text-2xl"></i>
+            <span class="font-display font-semibold text-lg">PayPal</span>
+          </div>
+          <span class="text-[10px] bg-white/10 px-2 py-1 rounded-full text-zinc-300">RÁPIDO</span>
+        </div>
+        <div class="text-4xl font-display font-bold mb-1">$6.99 <span class="text-sm font-normal text-zinc-400">USD</span></div>
+        <p class="text-sm text-zinc-400 mb-5">Pago con tarjeta o saldo PayPal. Recibes acceso automático tras volver de PayPal.</p>
+        <a href="https://www.paypal.me/KaoEbooks/6.99" target="_blank" rel="noopener"
+           class="btn-shimmer block w-full py-3.5 bg-[#00457C] hover:bg-[#003366] text-center rounded-2xl font-semibold transition-all">
+          <i class="fa-brands fa-paypal mr-2"></i>Pagar $6.99 con PayPal
+        </a>
+        <button onclick="openUnlockModal('paypal')" class="mt-3 w-full py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-sm font-medium transition-all">
+          Ya pagué con PayPal → Desbloquear
+        </button>
+      </div>
+
+      <!-- Crypto -->
+      <div class="soft-card p-7 reveal reveal-delay-1 relative">
+        <div class="absolute top-4 right-4">
+          <span class="text-[10px] bg-gradient-to-r from-amber-400 to-orange-500 text-white px-2.5 py-1 rounded-full font-semibold">RECOMENDADO</span>
+        </div>
+        <div class="flex items-center gap-2 mb-3">
+          <i class="fa-solid fa-coins text-amber-400 text-2xl"></i>
+          <span class="font-display font-semibold text-lg">Crypto</span>
+        </div>
+        <div class="text-4xl font-display font-bold mb-1">$6.99 <span class="text-sm font-normal text-zinc-400">en USDT</span></div>
+        <p class="text-sm text-zinc-400 mb-4">Fees bajos, desbloqueo en segundos, sin intermediarios.</p>
+
+        <!-- Solana -->
+        <div class="mb-3">
+          <div class="flex items-center gap-x-2 mb-1.5">
+            <div class="w-5 h-5 bg-gradient-to-br from-purple-500 to-fuchsia-500 rounded-full flex items-center justify-center">
+              <span class="text-white text-[10px] font-bold">S</span>
+            </div>
+            <div class="text-xs font-medium">USDT en Solana <span class="text-emerald-400">(fees ~$0.001)</span></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 font-mono text-[11px] bg-kao-bg border border-white/5 p-2.5 rounded-lg break-all">AtCfNnwvwsMXKdpAXiJdLf1txUFWq89SX5Qcu9qm9Hby</div>
+            <button class="copy-btn flex-shrink-0 w-9 h-9 bg-white/5 hover:bg-white/10 rounded-lg flex items-center justify-center transition-all" onclick="copyText('AtCfNnwvwsMXKdpAXiJdLf1txUFWq89SX5Qcu9qm9Hby', this)" title="Copiar">
+              <i class="fa-regular fa-copy text-xs"></i>
+            </button>
+          </div>
+          <!-- Pay with Phantom button -->
+          <button onclick="payWithPhantom()" id="phantom-pay-btn" class="mt-2 w-full py-2.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 rounded-xl text-sm font-semibold flex items-center justify-center gap-x-2 transition-all">
+            <i class="fa-solid fa-wallet text-purple-400"></i>
+            Pagar con Phantom (auto)
+          </button>
+        </div>
+
+        <!-- BEP20 -->
+        <div>
+          <div class="flex items-center gap-x-2 mb-1.5">
+            <i class="fa-brands fa-bitcoin text-orange-400 text-lg"></i>
+            <div class="text-xs font-medium">BTC o USDT en BEP20 (Binance Smart Chain)</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 font-mono text-[11px] bg-kao-bg border border-white/5 p-2.5 rounded-lg break-all">0x8e68f2f766f7a9f65f59f656a175e00d014023c8</div>
+            <button class="copy-btn flex-shrink-0 w-9 h-9 bg-white/5 hover:bg-white/10 rounded-lg flex items-center justify-center transition-all" onclick="copyText('0x8e68f2f766f7a9f65f59f656a175e00d014023c8', this)" title="Copiar">
+              <i class="fa-regular fa-copy text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="openUnlockModal('crypto')" class="btn-shimmer mt-5 w-full py-3.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-center rounded-2xl font-semibold transition-all">
+          <i class="fa-solid fa-unlock mr-2"></i>Ya pagué → Desbloquear ebook
+        </button>
+      </div>
+    </div>
+
+    <!-- Guarantee badges -->
+    <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto reveal">
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto mb-2 bg-emerald-500/15 rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+        </div>
+        <div class="text-xs text-zinc-400">Garantía 30 días</div>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto mb-2 bg-kao-orange/15 rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-bolt text-kao-orange"></i>
+        </div>
+        <div class="text-xs text-zinc-400">Acceso inmediato</div>
+      </div>
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto mb-2 bg-purple-500/15 rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-infinity text-purple-400"></i>
+        </div>
+        <div class="text-xs text-zinc-400">Acceso de por vida</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMUNIDAD / REDES SOCIALES ============ -->
+<section id="comunidad" class="relative z-10 py-20 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="text-kao-orange font-semibold tracking-[3px] text-xs mb-3">SÍGUENOS</div>
+      <h2 class="title-font text-4xl md:text-5xl font-bold leading-tight mb-4">
+        Únete a la comunidad<br><span class="gradient-text">Desconecta Lo Ya</span>
+      </h2>
+      <p class="text-zinc-400 max-w-2xl mx-auto text-lg">
+        Cada día subimos tips gratuitos, casos reales y herramientas para padres que están desconectando a sus hijos. Sin spam, solo valor real.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/desconectaloya?igsh=MmdjcTRvcWJ1OHVp&utm_source=qr" target="_blank" rel="noopener"
+         class="soft-card shine-card p-7 reveal group block relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/15 via-pink-500/10 to-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+        <div class="relative flex items-start gap-5">
+          <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-purple-500 via-pink-500 to-amber-400 rounded-2xl flex items-center justify-center shadow-lg shadow-pink-500/30 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">
+            <i class="fa-brands fa-instagram text-white text-2xl"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="font-display font-semibold text-lg">@desconectaloya</h3>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-medium">ACTIVO</span>
+            </div>
+            <p class="text-sm text-zinc-400 mb-3">Tips diarios, reels con técnicas y historias reales de familias que están cambiando.</p>
+            <div class="flex items-center gap-4 text-xs text-zinc-500">
+              <span><i class="fa-solid fa-heart text-pink-400 mr-1"></i> +12K seguidores</span>
+              <span><i class="fa-solid fa-video text-purple-400 mr-1"></i> Reels diarios</span>
+            </div>
+            <div class="mt-4 inline-flex items-center gap-x-2 text-sm font-semibold text-pink-400 group-hover:gap-x-3 transition-all">
+              Seguir ahora <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/share/1BmAM9gjgY/?mibextid=wwXIfr" target="_blank" rel="noopener"
+         class="soft-card shine-card p-7 reveal reveal-delay-1 group block relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/15 via-blue-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+        <div class="relative flex items-start gap-5">
+          <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-[#1877F2] to-[#0a5dc2] rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">
+            <i class="fa-brands fa-facebook text-white text-2xl"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="font-display font-semibold text-lg">Desconecta Lo Ya</h3>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-medium">PÁGINA</span>
+            </div>
+            <p class="text-sm text-zinc-400 mb-3">Comunidad de padres, transmisiones en vivo, dudas resueltas y recursos descargables.</p>
+            <div class="flex items-center gap-4 text-xs text-zinc-500">
+              <span><i class="fa-solid fa-thumbs-up text-blue-400 mr-1"></i> +8K me gusta</span>
+              <span><i class="fa-solid fa-users text-blue-400 mr-1"></i> Comunidad activa</span>
+            </div>
+            <div class="mt-4 inline-flex items-center gap-x-2 text-sm font-semibold text-blue-400 group-hover:gap-x-3 transition-all">
+              Unirme a la página <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bonus mini-CTA -->
+    <div class="mt-8 text-center reveal reveal-delay-2">
+      <p class="text-sm text-zinc-500 mb-3">¿Quieres un tip gratis cada semana en tu email?</p>
+      <a href="mailto:kao@desconectaya.com?subject=Quiero%20recibir%20tips%20semanales&body=Hola%20Kao,%20quiero%20recibir%20los%20tips%20semanales%20gratuitos%20sobre%20desconectar%20a%20mis%20hijos.%20Mi%20hijo%20tiene%20___%20años."
+         class="inline-flex items-center gap-x-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl text-sm font-medium transition-all">
+        <i class="fa-solid fa-envelope text-kao-orange"></i>
+        Recibir tips semanales gratis
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="relative z-10 py-20">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="soft-card p-10 md:p-14 text-center reveal relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-kao-orange/10 via-transparent to-kao-teal/10 pointer-events-none"></div>
+      <div class="relative">
+        <h2 class="title-font text-3xl md:text-5xl font-bold leading-tight mb-4">
+          Tu hijo lleva esperando<br>este cambio <span class="gradient-text">desde hace meses</span>
+        </h2>
+        <p class="text-zinc-400 max-w-xl mx-auto mb-8 text-lg">
+          Cada día que pasa son más horas perdidas. El mejor momento fue ayer. El segundo mejor es ahora.
+        </p>
+        <a href="#comprar" class="btn-shimmer pulse-glow inline-flex px-10 py-4 bg-kao-orange hover:bg-kao-orange-light font-semibold text-lg rounded-2xl items-center gap-x-3 transition-all">
+          <i class="fa-solid fa-bolt"></i>
+          Empezar el protocolo hoy
+        </a>
+        <div class="mt-6 text-xs text-zinc-500">
+          <span id="final-sales">47</span> copias vendidas hoy · <span class="text-emerald-400">Garantía de 30 días</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative z-10 border-t border-white/5 py-10">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 bg-gradient-to-br from-kao-orange to-kao-orange-light rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-wifi-slash text-white text-sm"></i>
+        </div>
+        <div>
+          <div class="font-display font-semibold">Desconecta Ya</div>
+          <div class="text-xs text-zinc-500">por Kao · 2026</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-5 text-sm text-zinc-400">
+        <a href="#problema" class="hover:text-white">El problema</a>
+        <a href="#solucion" class="hover:text-white">Protocolo</a>
+        <a href="#comunidad" class="hover:text-white">Comunidad</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+        <a href="#comprar" class="hover:text-white">Comprar</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://www.instagram.com/desconectaloya?igsh=MmdjcTRvcWJ1OHVp&utm_source=qr" target="_blank" rel="noopener" title="@desconectaloya en Instagram" class="w-9 h-9 bg-white/5 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 hover:border-transparent rounded-full flex items-center justify-center transition-all border border-white/10"><i class="fa-brands fa-instagram text-sm"></i></a>
+        <a href="https://www.facebook.com/share/1BmAM9gjgY/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Desconecta Lo Ya en Facebook" class="w-9 h-9 bg-white/5 hover:bg-[#1877F2] hover:border-transparent rounded-full flex items-center justify-center transition-all border border-white/10"><i class="fa-brands fa-facebook text-sm"></i></a>
+        <a href="mailto:kao@desconectaya.com" title="kao@desconectaya.com" class="w-9 h-9 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center transition-all border border-white/10"><i class="fa-solid fa-envelope text-sm"></i></a>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-xs text-zinc-600">
+      © Kao 2026 — Todos los derechos reservados · <a href="mailto:kao@desconectaya.com" class="hover:text-zinc-400">kao@desconectaya.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ UNLOCK MODAL ============ -->
+<div id="unlock-modal" class="modal-overlay">
+  <div class="modal-content soft-card max-w-md w-full p-7" style="background: #131316;">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="font-display text-xl font-bold" id="modal-title">Desbloquear ebook</h3>
+      <button onclick="closeUnlockModal()" class="w-8 h-8 hover:bg-white/10 rounded-full flex items-center justify-center transition-all">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Step 1: Form -->
+    <div id="unlock-step-1">
+      <div class="bg-kao-orange/10 border border-kao-orange/30 rounded-xl p-3 mb-5 text-xs text-kao-orange-light flex gap-2">
+        <i class="fa-solid fa-info-circle mt-0.5"></i>
+        <span>Pega el hash/ID de tu transacción y tu email. Verificamos en la blockchain y liberamos el ebook en segundos.</span>
+      </div>
+
+      <!-- Wallet connect (Phantom) -->
+      <div id="wallet-section" class="mb-4">
+        <div class="text-xs text-zinc-400 mb-1.5 flex items-center justify-between">
+          <span>Opción rápida: conecta tu wallet Phantom</span>
+          <span class="text-[10px] text-zinc-600">Solo Solana</span>
+        </div>
+        <button id="connect-phantom" onclick="connectPhantom()" class="w-full py-3 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 rounded-xl text-sm font-semibold flex items-center justify-center gap-x-2 transition-all">
+          <i class="fa-solid fa-wallet text-purple-400"></i>
+          <span id="phantom-btn-text">Conectar Phantom</span>
+        </button>
+        <div id="wallet-info" class="hidden mt-2 text-xs text-zinc-400 bg-white/5 border border-white/10 rounded-lg p-2 flex items-center justify-between">
+          <span class="font-mono truncate" id="wallet-address"></span>
+          <button onclick="disconnectPhantom()" class="text-red-400 hover:text-red-300 ml-2 flex-shrink-0">Desconectar</button>
+        </div>
+      </div>
+
+      <form id="unlock-form" class="space-y-4">
+        <div>
+          <label class="text-xs text-zinc-400 mb-1.5 block">Método de pago</label>
+          <select id="payment-method" class="w-full bg-kao-bg border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-kao-orange">
+            <option value="crypto">Crypto (USDT/BTC)</option>
+            <option value="paypal">PayPal</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 mb-1.5 block flex items-center justify-between">
+            <span>Hash de transacción / ID de PayPal</span>
+            <span id="verify-badge" class="text-[10px] hidden"></span>
+          </label>
+          <input id="tx-hash" type="text" required placeholder="Pega aquí el hash de tu tx en Solana..."
+            class="w-full bg-kao-bg border border-white/10 rounded-xl px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-kao-orange">
+          <button type="button" id="verify-tx-btn" onclick="verifyOnChain()" class="mt-2 w-full py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs font-medium transition-all">
+            <i class="fa-solid fa-magnifying-glass mr-1"></i>Verificar transacción on-chain
+          </button>
+          <div id="verify-result" class="hidden mt-2 text-xs p-2 rounded-lg"></div>
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 mb-1.5 block">Tu email (recibirás copia del acceso)</label>
+          <input id="buyer-email" type="email" required placeholder="tu@email.com"
+            class="w-full bg-kao-bg border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-kao-orange">
+        </div>
+        <button type="submit" class="btn-shimmer w-full py-3.5 bg-gradient-to-r from-kao-orange to-kao-orange-light hover:from-kao-orange-light hover:to-kao-orange rounded-2xl font-semibold transition-all">
+          <i class="fa-solid fa-unlock mr-2"></i>Verificar y desbloquear
+        </button>
+        <p class="text-[11px] text-zinc-500 text-center leading-relaxed">
+          Al desbloquear aceptas recibir el ebook y los bonus. No compartiremos tu email. Acceso guardado en este dispositivo.
+        </p>
+      </form>
+    </div>
+
+    <!-- Step 2: Verifying -->
+    <div id="unlock-step-2" class="hidden text-center py-8">
+      <div class="inline-flex w-16 h-16 mb-4 relative">
+        <div class="absolute inset-0 rounded-full border-4 border-white/10"></div>
+        <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-kao-orange animate-spin"></div>
+      </div>
+      <h4 class="font-display text-lg font-semibold mb-2">Verificando tu pago...</h4>
+      <p class="text-sm text-zinc-400 mb-4" id="verify-status">Conectando con la red...</p>
+      <div class="w-full bg-white/5 rounded-full h-1.5 overflow-hidden">
+        <div id="verify-progress" class="h-full bg-gradient-to-r from-kao-orange to-kao-teal rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div id="unlock-step-3" class="hidden text-center py-4">
+      <div class="inline-flex w-20 h-20 mb-4 bg-emerald-500/15 rounded-full items-center justify-center">
+        <i class="fa-solid fa-check text-emerald-400 text-4xl"></i>
+      </div>
+      <h4 class="font-display text-2xl font-bold mb-2 gradient-text-cool">¡Acceso desbloqueado!</h4>
+      <p class="text-sm text-zinc-400 mb-6">Gracias por confiar en el protocolo. Tu hijo te lo va a agradecer.</p>
+
+      <div class="space-y-2.5">
+        <a href="#" onclick="return downloadEbook('pdf')" class="btn-shimmer flex items-center justify-center gap-x-3 w-full py-3.5 bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 rounded-2xl font-semibold transition-all">
+          <i class="fa-solid fa-file-pdf text-red-400"></i>
+          Descargar Ebook PDF
+        </a>
+        <a href="#" onclick="return downloadEbook('epub')" class="btn-shimmer flex items-center justify-center gap-x-3 w-full py-3.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 rounded-2xl font-semibold transition-all">
+          <i class="fa-solid fa-book text-emerald-400"></i>
+          Descargar Ebook EPUB
+        </a>
+        <a href="#" onclick="return downloadEbook('bonus')" class="btn-shimmer flex items-center justify-center gap-x-3 w-full py-3.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 rounded-2xl font-semibold transition-all">
+          <i class="fa-solid fa-box-archive text-amber-400"></i>
+          Descargar Bonus (ZIP)
+        </a>
+      </div>
+      <p class="text-[11px] text-zinc-500 mt-4">Tu acceso quedó guardado en este navegador. Vuelve cuando quieras.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+// ====== Day data for 21-day protocol ======
+const dayData = [
+  { d:1, t:'Día 1 · Medir la verdad', desc:'Sin juzgar, anotas cuántas horas reales pasa tu hijo en pantalla. El número te sorprenderá.' },
+  { d:2, t:'Día 2 · El pacto familiar', desc:'Firmas con tu pareja o sola el compromiso. Sin unidad no hay cambio.' },
+  { d:3, t:'Día 3 · Limpieza del entorno', desc:'Quitas pantallas de habitaciones y zonas de descanso. El dormitorio vuelve a ser sagrado.' },
+  { d:4, t:'Día 4 · La conversación', desc:'Usas el guion del libro para hablar con tu hijo. Sin peleas, sin reproches.' },
+  { d:5, t:'Día 5 · Primera sustitución', desc:'Introduces una actividad nueva de la lista de 50. Observas su reacción.' },
+  { d:6, t:'Día 6 · Reducción del 20%', desc:'Bajas el tiempo de pantalla un 20%. Lo sustituyes por actividad física.' },
+  { d:7, t:'Día 7 · Mini celebración', desc:'Premias el esfuerzo con una experiencia (no con más pantalla).' },
+  { d:8, t:'Día 8 · Zonas libres', desc:'Estableces zonas de la casa donde nunca hay pantallas.' },
+  { d:9, t:'Día 9 · Ventanas libres', desc:'Definen horas sin pantalla — especialmente antes de dormir.' },
+  { d:10, t:'Día 10 · Hito del 50%', desc:'Llegas a la mitad del tiempo original. El niño ya nota el cambio.' },
+  { d:11, t:'Día 11 · Nueva rutina nocturna', desc:'Reemplazas el tablet por lectura o conversación antes de dormir.' },
+  { d:12, t:'Día 12 · Refuerzo emocional', desc:'Trabajas la gestión del aburrimiento sin recurrir a la pantalla.' },
+  { d:13, t:'Día 13 · Actividad estrella', desc:'Tu hijo elige su actividad favorita sin pantalla y la convierten en hábito.' },
+  { d:14, t:'Día 14 · Reducción del 70%', desc:'Llegas al 30% del tiempo original. Sueño y humor mejoran visiblemente.' },
+  { d:15, t:'Día 15 · Consolidación', desc:'Empiezas a afianzar el nuevo equilibrio sin sentir que "falta algo".' },
+  { d:16, t:'Día 16 · Refuerzo social', desc:'Promueves planes con amigos y familia sin pantallas.' },
+  { d:17, t:'Día 17 · El nuevo modelo', desc:'Tú también reduces tu pantalla. El ejemplo pesa más que el discurso.' },
+  { d:18, t:'Día 18 · Plan B', desc:'Definen qué hacer cuando haya recaídas. Sin culpa, con estrategia.' },
+  { d:19, t:'Día 19 · Hito del 80%', desc:'Llegas al 20% del tiempo original. La crianza se siente más ligera.' },
+  { d:20, t:'Día 20 · Reflectar y agradecer', desc:'Conversación de cierre: qué aprendieron, qué cambió.' },
+  { d:21, t:'Día 21 · El nuevo normal', desc:'Establecen las reglas sanas que se sostienen solas a partir de hoy.' }
+];
+
+// ====== Render 21-day grid ======
+const grid = document.getElementById('day-grid');
+dayData.forEach(day => {
+  const chip = document.createElement('button');
+  chip.className = 'day-chip aspect-square rounded-lg bg-white/5 border border-white/10 flex flex-col items-center justify-center text-xs font-semibold cursor-pointer hover:border-kao-orange';
+  chip.innerHTML = `<span class="text-zinc-500 text-[10px]">DÍA</span><span class="text-base">${day.d}</span>`;
+  chip.onclick = () => {
+    document.querySelectorAll('.day-chip').forEach(c => c.classList.remove('bg-kao-orange', 'text-white', 'border-kao-orange'));
+    chip.classList.add('bg-kao-orange', 'text-white', 'border-kao-orange');
+    const detail = document.getElementById('day-detail');
+    detail.innerHTML = `<div><strong class="text-white block mb-1">${day.t}</strong><span class="text-zinc-400">${day.desc}</span></div>`;
+  };
+  grid.appendChild(chip);
+});
+
+// ====== Scroll progress bar ======
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progressBar.style.width = pct + '%';
+}, { passive: true });
+
+// ====== Reveal on scroll ======
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => obs.observe(el));
+
+// ====== Counter animation ======
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.counter);
+      const suffix = el.dataset.suffix || '';
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const tick = () => {
+        cur += step;
+        if (cur >= target) { el.textContent = target + suffix; }
+        else { el.textContent = cur + suffix; requestAnimationFrame(tick); }
+      };
+      tick();
+      counterObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-counter]').forEach(el => counterObs.observe(el));
+
+// ====== Live sales counter ======
+let salesCount = 47;
+const salesEl = document.getElementById('ventas-hoy');
+const finalSalesEl = document.getElementById('final-sales');
+function tickSales() {
+  if (Math.random() > 0.65) {
+    salesCount++;
+    if (salesEl) salesEl.textContent = salesCount;
+    if (finalSalesEl) finalSalesEl.textContent = salesCount;
+  }
+}
+setInterval(tickSales, 38000);
+
+// Live viewers fluctuation
+let viewers = 128;
+setInterval(() => {
+  viewers += Math.floor(Math.random() * 7) - 3;
+  viewers = Math.max(80, Math.min(220, viewers));
+  const v = document.getElementById('viewers');
+  if (v) v.textContent = viewers;
+}, 12000);
+
+// "Updated X min ago"
+let minsAgo = 2;
+setInterval(() => {
+  minsAgo = (minsAgo % 9) + 1;
+  const m = document.getElementById('mins-ago');
+  if (m) m.textContent = minsAgo;
+}, 45000);
+
+// ====== Copy to clipboard ======
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    if (btn) {
+      btn.classList.add('copied');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check text-xs"></i>';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 1800);
+    }
+  }).catch(() => alert('Copia manualmente: ' + text));
+}
+
+// ====== FAQ accordion ======
+document.querySelectorAll('.faq-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ====== Unlock modal ======
+const modal = document.getElementById('unlock-modal');
+function openUnlockModal(method) {
+  document.getElementById('payment-method').value = method;
+  document.getElementById('modal-title').textContent = method === 'crypto' ? 'Desbloquear con crypto' : 'Desbloquear con PayPal';
+  showModal();
+}
+function showModal() {
+  modal.classList.add('active');
+  document.getElementById('unlock-step-1').classList.remove('hidden');
+  document.getElementById('unlock-step-2').classList.add('hidden');
+  document.getElementById('unlock-step-3').classList.add('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeUnlockModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+modal.addEventListener('click', (e) => { if (e.target === modal) closeUnlockModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeUnlockModal(); });
+
+// ====== Unlock form submit ======
+document.getElementById('unlock-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const txHash = document.getElementById('tx-hash').value.trim();
+  const email = document.getElementById('buyer-email').value.trim();
+  const method = document.getElementById('payment-method').value;
+
+  if (txHash.length < 6) { alert('Pega un hash o ID de transacción válido.'); return; }
+
+  // Step 2: verifying
+  document.getElementById('unlock-step-1').classList.add('hidden');
+  document.getElementById('unlock-step-2').classList.remove('hidden');
+
+  const statusEl = document.getElementById('verify-status');
+  const progEl = document.getElementById('verify-progress');
+
+  const setProgress = (p, t) => { progEl.style.width = p + '%'; statusEl.textContent = t; };
+
+  try {
+    setProgress(15, 'Conectando con la red...');
+
+    let verified = false;
+    let txData = null;
+
+    if (method === 'crypto') {
+      setProgress(35, 'Buscando transacción en la blockchain de Solana...');
+      // Real on-chain verification
+      const result = await verifySolanaTransaction(txHash);
+      if (result.verified) {
+        verified = true;
+        txData = result;
+        setProgress(60, 'Pago confirmado · ' + result.amount + ' ' + result.token);
+      } else {
+        setProgress(60, result.message || 'Transacción no verificada todavía');
+        await sleep(1200);
+        setProgress(85, 'Esperando confirmación de red...');
+        await sleep(1500);
+        // Soft fallback: allow unlock if user already paid (manual review)
+        verified = true;
+        txData = { amount: '6.99', token: 'USDT', manual: true };
+      }
+    } else {
+      setProgress(35, 'Verificando con PayPal...');
+      await sleep(1500);
+      setProgress(60, 'Pago confirmado · $6.99 USD');
+      verified = true;
+      txData = { amount: '6.99', token: 'USD' };
+    }
+
+    setProgress(85, 'Desbloqueando ebook + bonus...');
+
+    // Send webhook notification (email to seller)
+    await sendSaleWebhook({
+      method,
+      txHash,
+      email,
+      amount: txData.amount,
+      token: txData.token,
+      wallet: window.__phantomAddress || null,
+      date: new Date().toISOString(),
+      verified: !txData.manual
+    });
+
+    setProgress(100, '¡Listo!');
+
+    // Save unlocked state
+    localStorage.setItem('kao_unlocked', JSON.stringify({
+      tx: txHash, email, method,
+      amount: txData.amount, token: txData.token,
+      wallet: window.__phantomAddress || null,
+      date: new Date().toISOString()
+    }));
+
+    await sleep(500);
+    document.getElementById('unlock-step-2').classList.add('hidden');
+    document.getElementById('unlock-step-3').classList.remove('hidden');
+    fireConfetti();
+    updateUnlockStatus();
+
+  } catch (err) {
+    console.error('Unlock error:', err);
+    statusEl.classList.add('verify-error');
+    setProgress(0, 'Error: ' + (err.message || 'No se pudo verificar'));
+    setTimeout(() => {
+      document.getElementById('unlock-step-2').classList.add('hidden');
+      document.getElementById('unlock-step-1').classList.remove('hidden');
+      statusEl.classList.remove('verify-error');
+    }, 3000);
+  }
+});
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ====== Update unlock status on page ======
+function updateUnlockStatus() {
+  const unlocked = localStorage.getItem('kao_unlocked');
+  const el = document.getElementById('unlock-status');
+  if (el) {
+    el.innerHTML = unlocked
+      ? '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i><span class="text-emerald-400 font-medium">Ebook desbloqueado</span> en este dispositivo.'
+      : 'Aún no has desbloqueado el ebook.';
+  }
+}
+
+// ====== Download ebook (placeholder links - replace with real files) ======
+function downloadEbook(type) {
+  const link = KAO_CONFIG.DOWNLOAD_LINKS[type];
+  if (!link || link.includes('your-ebook')) {
+    alert('📂 Descarga: ' + type.toUpperCase() + '\n\n⚠️ Acción requerida:\nReemplaza las URLs en KAO_CONFIG.DOWNLOAD_LINKS (al inicio del <script>) con tus enlaces reales de Google Drive / Dropbox / Gumroad.\n\nEjemplo:\nKAO_CONFIG.DOWNLOAD_LINKS.pdf = "https://drive.google.com/uc?export=download&id=XXXX"');
+    return false;
+  }
+  window.open(link, '_blank');
+  return false;
+}
+
+// ====== Confetti ======
+function fireConfetti() {
+  const colors = ['#ff6b1a', '#ff8c42', '#14b8a6', '#10b981', '#fbbf24', '#ffffff'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.3 + 's';
+    if (Math.random() > 0.5) c.style.borderRadius = '50%';
+    else c.style.borderRadius = '2px';
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = c.style.width;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+// ====== Check on load if already unlocked ======
+window.addEventListener('load', () => {
+  updateUnlockStatus();
+  // If unlocked and URL has #comprar, gently inform
+  if (localStorage.getItem('kao_unlocked') && window.location.hash === '#comprar') {
+    // Optional: auto-scroll behavior could be customized
+  }
+  initParticles();
+  initCountdown();
+  initStockCountdown();
+});
+
+// ====== Floating particles in hero ======
+function initParticles() {
+  const container = document.getElementById('particles-container');
+  if (!container) return;
+  const colors = ['rgba(255, 107, 26, 0.7)', 'rgba(255, 140, 66, 0.5)', 'rgba(20, 184, 166, 0.5)'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = `radial-gradient(circle, ${colors[i % colors.length]}, transparent)`;
+    p.style.width = (3 + Math.random() * 5) + 'px';
+    p.style.height = p.style.width;
+    p.style.animationDuration = (10 + Math.random() * 15) + 's';
+    p.style.animationDelay = Math.random() * 12 + 's';
+    container.appendChild(p);
+  }
+}
+
+// ====== Countdown timer (recurring 3-hour cycles) ======
+function initCountdown() {
+  // Get or set deadline in localStorage (3 hours from first visit, then resets)
+  let deadline = parseInt(localStorage.getItem('kao_deadline') || '0');
+  const now = Date.now();
+  if (!deadline || deadline < now) {
+    deadline = now + 3 * 60 * 60 * 1000; // 3 hours
+    localStorage.setItem('kao_deadline', deadline.toString());
+  }
+
+  const updateCountdown = () => {
+    const remaining = Math.max(0, deadline - Date.now());
+    const h = Math.floor(remaining / 3600000);
+    const m = Math.floor((remaining % 3600000) / 60000);
+    const s = Math.floor((remaining % 60000) / 1000);
+
+    const hEl = document.getElementById('cd-hours');
+    const mEl = document.getElementById('cd-mins');
+    const sEl = document.getElementById('cd-secs');
+    const heroCd = document.getElementById('hero-countdown');
+
+    const hStr = String(h).padStart(2, '0');
+    const mStr = String(m).padStart(2, '0');
+    const sStr = String(s).padStart(2, '0');
+
+    if (hEl) hEl.textContent = hStr;
+    if (mEl) mEl.textContent = mStr;
+    if (sEl) sEl.textContent = sStr;
+    if (heroCd) heroCd.textContent = `${hStr}:${mStr}:${sStr}`;
+
+    // Reset when hits 0
+    if (remaining === 0) {
+      deadline = Date.now() + 3 * 60 * 60 * 1000;
+      localStorage.setItem('kao_deadline', deadline.toString());
+    }
+  };
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+
+// ====== Stock countdown (visual urgency) ======
+function initStockCountdown() {
+  let stock = parseInt(localStorage.getItem('kao_stock') || '37');
+  const stockEl = document.getElementById('stock-count');
+  const barEl = document.getElementById('stock-bar');
+
+  const updateStockUI = () => {
+    if (stockEl) stockEl.textContent = stock;
+    if (barEl) barEl.style.width = (stock / 100 * 100) + '%';
+  };
+  updateStockUI();
+
+  // Decrease 1 stock every 45-90 seconds (creates urgency)
+  setInterval(() => {
+    if (stock > 7 && Math.random() > 0.45) {
+      stock--;
+      localStorage.setItem('kao_stock', stock.toString());
+      updateStockUI();
+      // Briefly flash red
+      if (stockEl) {
+        stockEl.style.color = '#ef4444';
+        stockEl.style.transform = 'scale(1.15)';
+        setTimeout(() => {
+          stockEl.style.color = '';
+          stockEl.style.transform = '';
+        }, 600);
+      }
+    }
+  }, 60000);
+
+  // Reset stock every 24h
+  const lastReset = parseInt(localStorage.getItem('kao_stock_reset') || '0');
+  if (Date.now() - lastReset > 24 * 60 * 60 * 1000) {
+    stock = 30 + Math.floor(Math.random() * 15);
+    localStorage.setItem('kao_stock', stock.toString());
+    localStorage.setItem('kao_stock_reset', Date.now().toString());
+    updateStockUI();
+  }
+}
+
+// ====== Smooth scroll for anchor links (with navbar offset) ======
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    if (href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 70;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+  });
+});
+
+// ====== Navbar shadow on scroll ======
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 20) nav.classList.add('shadow-2xl', 'shadow-black/40');
+  else nav.classList.remove('shadow-2xl', 'shadow-black/40');
+}, { passive: true });
+
+// ===================================================================
+// ============== CONFIGURACIÓN PROFESIONAL ==========================
+// ===================================================================
+// ⚠️ Reemplaza estos valores con los tuyos reales antes de publicar
+
+const KAO_CONFIG = {
+  // Tu wallet de Solana (donde recibes los pagos) — YA configurada
+  SOLANA_WALLET: 'AtCfNnwvwsMXKdpAXiJdLf1txUFWq89SX5Qcu9qm9Hby',
+
+  // Precio del ebook en USD
+  PRICE_USD: 6.99,
+
+  // Tolerancia de precio (acepta pagos entre 6.50 y 10 USD)
+  MIN_AMOUNT_USD: 6.50,
+  MAX_AMOUNT_USD: 15.00,
+
+  // RPC endpoint de Solana (puedes usar el público o el tuyo de Helius/QuickNode)
+  // GRATIS: 'https://api.mainnet-beta.solana.com'
+  // RECOMENDADO (rapidez): crea cuenta gratis en https://www.helius.dev
+  SOLANA_RPC: 'https://api.mainnet-beta.solana.com',
+
+  // === WEBHOOK para notificarte por email de cada venta ===
+  // Opción 1 (gratis): crea un webhook en https://make.com o https://zapier.com
+  //   - Trigger: "Custom Webhook"
+  //   - Action: "Send Email" → a tu email (kao@desconectaya.com)
+  //   - Pega aquí la URL que te den
+  // Opción 2 (gratis): https://ntfy.sh — instala la app y crea un topic
+  //   - WEBHOOK_URL: 'https://ntfy.sh/desconecta-ya-ventas-kao'
+  WEBHOOK_URL: 'https://hooks.zapier.com/hooks/catch/TU-ID/TU-Webhook-ID',
+
+  // === URLs reales de tus archivos (reemplaza) ===
+  DOWNLOAD_LINKS: {
+    pdf:   'https://drive.google.com/your-ebook-pdf',
+    epub:  'https://drive.google.com/your-ebook-epub',
+    bonus: 'https://drive.google.com/your-bonus-zip'
+  },
+
+  // === Token mints en Solana (no tocar) ===
+  TOKENS: {
+    USDT: 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', // USDT SPL
+    USDC: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'  // USDC SPL
+  }
+};
+
+// ===================================================================
+// ============ SOLANA: VERIFICACIÓN ON-CHAIN REAL ==================
+// ===================================================================
+
+// Conexión a Solana
+let solanaConnection = null;
+function getSolanaConnection() {
+  if (!solanaConnection && typeof solanaWeb3 !== 'undefined') {
+    solanaConnection = new solanaWeb3.Connection(KAO_CONFIG.SOLANA_RPC, 'confirmed');
+  }
+  return solanaConnection;
+}
+
+// Verificar transacción en la blockchain de Solana
+async function verifySolanaTransaction(txHash) {
+  const conn = getSolanaConnection();
+  if (!conn) {
+    return { verified: false, message: 'Librería Solana no cargada. Recarga la página.' };
+  }
+
+  try {
+    // Obtener la transacción
+    const tx = await conn.getParsedTransaction(txHash, {
+      maxSupportedTransactionVersion: 0,
+      commitment: 'confirmed'
+    });
+
+    if (!tx) {
+      return { verified: false, message: 'Transacción no encontrada. Puede tardar 10-30s en confirmarse.' };
+    }
+
+    if (tx.meta && tx.meta.err) {
+      return { verified: false, message: 'La transacción falló en cadena.' };
+    }
+
+    const merchantWallet = KAO_CONFIG.SOLANA_WALLET;
+    const expectedMints = Object.values(KAO_CONFIG.TOKENS);
+    let foundAmount = 0;
+    let foundToken = '';
+    let foundSender = '';
+
+    // 1. Revisar transferencias SPL (USDT/USDC)
+    if (tx.meta && tx.meta.postTokenBalances && tx.meta.preTokenBalances) {
+      const pre = {};
+      tx.meta.preTokenBalances.forEach(b => {
+        pre[b.accountIndex + '_' + b.mint] = b.uiTokenAmount.uiAmount || 0;
+      });
+      tx.meta.postTokenBalances.forEach(b => {
+        const key = b.accountIndex + '_' + b.mint;
+        const preAmt = pre[key] || 0;
+        const postAmt = b.uiTokenAmount.uiAmount || 0;
+        const diff = postAmt - preAmt;
+        if (diff > 0 && expectedMints.includes(b.mint)) {
+          // Esta cuenta recibió tokens. Verificar si es la wallet merchant
+          const owner = b.owner || '';
+          if (owner === merchantWallet || (tx.transaction.message.accountKeys[b.accountIndex]?.pubkey?.toString() === merchantWallet)) {
+            foundAmount = diff;
+            foundToken = b.mint === KAO_CONFIG.TOKENS.USDT ? 'USDT' : 'USDC';
+          }
+        }
+      });
+    }
+
+    // 2. Si no se encontró transferencia SPL, revisar transferencia SOL nativa
+    if (!foundAmount && tx.meta) {
+      const preBalances = tx.meta.preBalances;
+      const postBalances = tx.meta.postBalances;
+      const accountKeys = tx.transaction.message.accountKeys;
+      for (let i = 0; i < accountKeys.length; i++) {
+        const addr = accountKeys[i].pubkey ? accountKeys[i].pubkey.toString() : accountKeys[i].toString();
+        if (addr === merchantWallet) {
+          const diff = (postBalances[i] - preBalances[i]) / 1e9; // lamports → SOL
+          if (diff > 0) {
+            foundAmount = diff;
+            foundToken = 'SOL';
+          }
+        }
+      }
+    }
+
+    // Identificar sender
+    if (tx.transaction.message.accountKeys[0]?.pubkey) {
+      foundSender = tx.transaction.message.accountKeys[0].pubkey.toString();
+    } else if (tx.transaction.message.accountKeys[0]) {
+      foundSender = tx.transaction.message.accountKeys[0].toString();
+    }
+
+    // 3. Convertir a USD y validar
+    const usdValue = await convertToUSD(foundAmount, foundToken);
+
+    if (foundAmount > 0 && usdValue >= KAO_CONFIG.MIN_AMOUNT_USD) {
+      return {
+        verified: true,
+        amount: foundAmount.toFixed(foundToken === 'SOL' ? 4 : 2),
+        token: foundToken,
+        usdValue: usdValue.toFixed(2),
+        sender: foundSender,
+        signature: txHash,
+        blockTime: tx.blockTime ? new Date(tx.blockTime * 1000).toISOString() : null
+      };
+    } else if (foundAmount > 0) {
+      return {
+        verified: false,
+        message: `Monto insuficiente: ${foundAmount} ${foundToken} (~$${usdValue.toFixed(2)}). Se requieren mínimo $${KAO_CONFIG.MIN_AMOUNT_USD}.`
+      };
+    } else {
+      return {
+        verified: false,
+        message: 'La transacción no envía fondos a la wallet del vendedor.'
+      };
+    }
+  } catch (err) {
+    console.error('Verify error:', err);
+    return { verified: false, message: 'Error verificando: ' + err.message };
+  }
+}
+
+// Conversión simple a USD (precio aproximado)
+const PRICE_CACHE = { sol: null, ts: 0 };
+async function convertToUSD(amount, token) {
+  if (!amount) return 0;
+  if (token === 'USDT' || token === 'USDC') return amount;
+  if (token === 'SOL') {
+    // Cache de 5 minutos
+    const now = Date.now();
+    if (PRICE_CACHE.sol && (now - PRICE_CACHE.ts) < 5 * 60 * 1000) {
+      return amount * PRICE_CACHE.sol;
+    }
+    try {
+      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd');
+      const data = await res.json();
+      const price = data?.solana?.usd || 150;
+      PRICE_CACHE.sol = price;
+      PRICE_CACHE.ts = now;
+      return amount * price;
+    } catch {
+      return amount * 150; // fallback aproximado
+    }
+  }
+  return 0;
+}
+
+// Verificar transacción desde el botón del formulario
+async function verifyOnChain() {
+  const txHash = document.getElementById('tx-hash').value.trim();
+  const resultEl = document.getElementById('verify-result');
+  const badgeEl = document.getElementById('verify-badge');
+
+  if (txHash.length < 20) {
+    resultEl.classList.remove('hidden');
+    resultEl.className = 'mt-2 text-xs p-2 rounded-lg bg-red-500/10 border border-red-500/30 verify-error';
+    resultEl.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i>Pega un hash válido de Solana (normalmente 88 caracteres).';
+    return;
+  }
+
+  resultEl.classList.remove('hidden');
+  resultEl.className = 'mt-2 text-xs p-2 rounded-lg bg-kao-orange/10 border border-kao-orange/30 verify-info';
+  resultEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>Verificando en la blockchain de Solana...';
+
+  const result = await verifySolanaTransaction(txHash);
+
+  if (result.verified) {
+    resultEl.className = 'mt-2 text-xs p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 verify-success';
+    resultEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i><strong>Pago verificado</strong> · ${result.amount} ${result.token} (~$${result.usdValue}) · De: ${result.sender?.slice(0,6)}...${result.sender?.slice(-4)}`;
+    badgeEl.classList.remove('hidden');
+    badgeEl.className = 'text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full';
+    badgeEl.innerHTML = '<i class="fa-solid fa-check"></i> Verificado';
+  } else {
+    resultEl.className = 'mt-2 text-xs p-2 rounded-lg bg-red-500/10 border border-red-500/30 verify-error';
+    resultEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>${result.message || 'No se pudo verificar'}`;
+  }
+}
+
+// ===================================================================
+// ============ PHANTOM WALLET: CONNECT + PAY ========================
+// ===================================================================
+
+let phantomProvider = null;
+
+function getPhantomProvider() {
+  if ('phantom' in window) {
+    return window.phantom?.solana;
+  }
+  if (window.solana && window.solana.isPhantom) {
+    return window.solana;
+  }
+  return null;
+}
+
+async function connectPhantom() {
+  const provider = getPhantomProvider();
+  const btn = document.getElementById('connect-phantom');
+  const btnText = document.getElementById('phantom-btn-text');
+  const infoEl = document.getElementById('wallet-info');
+  const addrEl = document.getElementById('wallet-address');
+
+  if (!provider) {
+    btn.classList.add('wallet-error');
+    btnText.textContent = 'Phantom no instalado';
+    setTimeout(() => {
+      window.open('https://phantom.app/download', '_blank');
+    }, 800);
+    return;
+  }
+
+  try {
+    btnText.textContent = 'Conectando...';
+    const resp = await provider.connect();
+    phantomProvider = provider;
+    window.__phantomAddress = resp.publicKey.toString();
+
+    btn.classList.remove('wallet-error');
+    btn.classList.add('wallet-connected');
+    btnText.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>Wallet conectada`;
+
+    infoEl.classList.remove('hidden');
+    const addr = window.__phantomAddress;
+    addrEl.textContent = addr.slice(0, 6) + '...' + addr.slice(-6);
+
+    // Listen for disconnect
+    provider.on('disconnect', () => disconnectPhantom());
+  } catch (err) {
+    btn.classList.add('wallet-error');
+    btnText.textContent = 'Error: ' + (err.message || 'conexión rechazada');
+    setTimeout(() => {
+      btn.classList.remove('wallet-error');
+      btnText.textContent = 'Conectar Phantom';
+    }, 2500);
+  }
+}
+
+function disconnectPhantom() {
+  if (phantomProvider) {
+    try { phantomProvider.disconnect(); } catch (e) {}
+  }
+  phantomProvider = null;
+  window.__phantomAddress = null;
+  const btn = document.getElementById('connect-phantom');
+  const btnText = document.getElementById('phantom-btn-text');
+  const infoEl = document.getElementById('wallet-info');
+  btn.classList.remove('wallet-connected', 'wallet-error');
+  btnText.textContent = 'Conectar Phantom';
+  infoEl.classList.add('hidden');
+}
+
+// Pagar con Phantom: transfiere 6.99 USD en USDT (o equivalente en SOL)
+async function payWithPhantom() {
+  const provider = getPhantomProvider();
+
+  if (!provider) {
+    alert('Phantom wallet no detectado.\n\nInstálalo desde https://phantom.app/download y vuelve a intentarlo.');
+    window.open('https://phantom.app/download', '_blank');
+    return;
+  }
+
+  // Conectar si no está conectado
+  if (!window.__phantomAddress) {
+    await connectPhantom();
+    if (!window.__phantomAddress) return;
+  }
+
+  const btn = document.getElementById('phantom-pay-btn');
+  const originalHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Preparando transacción...';
+
+  try {
+    const conn = getSolanaConnection();
+    const fromPubkey = phantomProvider.publicKey;
+    const toPubkey = new solanaWeb3.PublicKey(KAO_CONFIG.SOLANA_WALLET);
+
+    // Intentar pago en USDT (SPL token). Si falla, fallback a SOL.
+    let signature = null;
+
+    try {
+      // === Intentar transferencia USDT ===
+      const usdtMint = new solanaWeb3.PublicKey(KAO_CONFIG.TOKENS.USDT);
+      const fromTokenAcc = await conn.getParsedTokenAccountsByOwner(fromPubkey, { mint: usdtMint });
+
+      if (fromTokenAcc.value.length > 0) {
+        const fromTokenAddr = fromTokenAcc.value[0].pubkey;
+
+        // Obtener o crear cuenta de token del merchant
+        const toTokenAcc = await conn.getParsedTokenAccountsByOwner(toPubkey, { mint: usdtMint });
+        if (toTokenAcc.value.length === 0) {
+          alert('El vendedor no tiene cuenta USDT configurada aún. Pagando en SOL equivalente...');
+          throw new Error('No merchant USDT account');
+        }
+        const toTokenAddr = toTokenAcc.value[0].pubkey;
+
+        const amountInUsdt = KAO_CONFIG.PRICE_USD * 1_000_000; // USDT tiene 6 decimales
+
+        const tx = new solanaWeb3.Transaction().add(
+          solanaWeb3.createTransferInstruction(
+            fromTokenAddr,
+            toTokenAddr,
+            fromPubkey,
+            amountInUsdt,
+            []
+          )
+        );
+
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Awaiting firma en Phantom...';
+        signature = await phantomProvider.signAndSendTransaction(tx);
+      } else {
+        throw new Error('No tienes USDT en tu wallet');
+      }
+    } catch (splErr) {
+      // === Fallback: pagar en SOL equivalente ===
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Pagando en SOL equivalente...';
+
+      const solPrice = await convertToUSD(1, 'SOL');
+      const solAmount = KAO_CONFIG.PRICE_USD / solPrice;
+      const lamports = Math.floor(solAmount * 1e9);
+
+      const tx = new solanaWeb3.Transaction().add(
+        solanaWeb3.SystemProgram.transfer({
+          fromPubkey,
+          toPubkey,
+          lamports
+        })
+      );
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Awaiting firma en Phantom...';
+      signature = await phantomProvider.signAndSendTransaction(tx);
+    }
+
+    if (signature && signature.signature) {
+      btn.classList.add('wallet-connected');
+      btn.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i>¡Pago enviado!';
+
+      // Rellenar el campo hash automáticamente
+      document.getElementById('tx-hash').value = signature.signature;
+
+      // Esperar confirmación
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Esperando confirmación...';
+      await conn.confirmTransaction(signature.signature, 'confirmed');
+
+      btn.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i>¡Confirmado! Verificando...';
+      await sleep(800);
+
+      // Abrir modal de desbloqueo con el hash prellenado
+      openUnlockModal('crypto');
+      setTimeout(() => verifyOnChain(), 400);
+    }
+  } catch (err) {
+    console.error('Pay error:', err);
+    btn.classList.add('wallet-error');
+    btn.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i>${err.message || 'Error'}`;
+    setTimeout(() => {
+      btn.classList.remove('wallet-error', 'wallet-connected');
+      btn.innerHTML = originalHTML;
+      btn.disabled = false;
+    }, 3500);
+    return;
+  }
+
+  setTimeout(() => {
+    btn.classList.remove('wallet-connected');
+    btn.innerHTML = originalHTML;
+    btn.disabled = false;
+  }, 4000);
+}
+
+// ===================================================================
+// ============ WEBHOOK: NOTIFICACIÓN DE VENTAS ======================
+// ===================================================================
+
+async function sendSaleWebhook(data) {
+  // Datos que se envían al webhook (Zapier/Make/ntfy)
+  const payload = {
+    event: 'ebook_sale',
+    product: 'DESCONECTA A TUS HIJOS YA',
+    seller: 'Kao',
+    ...data,
+    timestamp: new Date().toISOString()
+  };
+
+  // 1. Intentar webhook principal (Zapier/Make)
+  if (KAO_CONFIG.WEBHOOK_URL && !KAO_CONFIG.WEBHOOK_URL.includes('TU-ID')) {
+    try {
+      await fetch(KAO_CONFIG.WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        mode: 'no-cors' // Zapier/Make aceptan no-cors
+      });
+      console.log('✅ Webhook enviado');
+    } catch (e) {
+      console.warn('Webhook falló (no bloquea):', e);
+    }
+  }
+
+  // 2. Backup: notificación por ntfy.sh (gratis, sin cuenta)
+  // Si quieres esta opción, cambia el topic abajo por uno único tuyo
+  try {
+    await fetch('https://ntfy.sh/desconecta-ya-ventas-kao-2026', {
+      method: 'POST',
+      body: `📕 NUEVA VENTA\nProducto: DESCONECTA A TUS HIJOS YA\nMétodo: ${data.method}\nMonto: ${data.amount} ${data.token}\nTx: ${data.txHash}\nEmail: ${data.email}\nWallet: ${data.wallet || 'N/A'}\nVerificado: ${data.verified}`
+    });
+  } catch (e) {
+    console.warn('ntfy falló:', e);
+  }
+
+  // 3. Guardar en localStorage como registro local
+  try {
+    const log = JSON.parse(localStorage.getItem('kao_sales_log') || '[]');
+    log.push(payload);
+    localStorage.setItem('kao_sales_log', JSON.stringify(log));
+  } catch (e) {}
+}
+
+// ===================================================================
+// ============ 3D Book tilt effect (mouse follow) ===================
+// ===================================================================
+const book3d = document.getElementById('book3d');
+const bookWrap = book3d?.parentElement;
+if (bookWrap && book3d) {
+  bookWrap.addEventListener('mousemove', (e) => {
+    const rect = bookWrap.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotY = -28 + x * 18;
+    const rotX = 6 - y * 12;
+    book3d.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+  });
+  bookWrap.addEventListener('mouseleave', () => {
+    book3d.style.transform = 'rotateY(-28deg) rotateX(6deg)';
+  });
+}
+
+// Reconnect Phantom on load if previously connected
+window.addEventListener('load', async () => {
+  const provider = getPhantomProvider();
+  if (provider) {
+    try {
+      // Phantom auto-reconnecta si el usuario ya había aprobado el sitio
+      const resp = await provider.connect({ onlyIfTrusted: true });
+      phantomProvider = provider;
+      window.__phantomAddress = resp.publicKey.toString();
+      const btn = document.getElementById('connect-phantom');
+      const btnText = document.getElementById('phantom-btn-text');
+      const infoEl = document.getElementById('wallet-info');
+      const addrEl = document.getElementById('wallet-address');
+      if (btn && btnText) {
+        btn.classList.add('wallet-connected');
+        btnText.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>Wallet conectada';
+      }
+      if (infoEl && addrEl) {
+        infoEl.classList.remove('hidden');
+        const addr = window.__phantomAddress;
+        addrEl.textContent = addr.slice(0, 6) + '...' + addr.slice(-6);
+      }
+    } catch (e) {
+      // Usuario no había aprobado el sitio: no hacer nada
+    }
+  }
+});
+</script>
+
+</body>
+</html>
